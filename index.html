@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Mapa Mental: Mitosis y Meiosis</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+        body{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow:hidden; background:#f8fafc;}
+        #markmap-container{width:100vw; height:100vh; background:#f8fafc;}
+        .controls-info{position:absolute; bottom:15px; left:15px; background:rgba(0,0,0,0.65); color:white; padding:8px 14px; border-radius:40px; font-size:12px; font-family:monospace; pointer-events:none; z-index:20; backdrop-filter:blur(8px);}
+        .reset-zoom{position:absolute; bottom:15px; right:15px; background:rgba(0,0,0,0.7); color:white; border:none; border-radius:40px; padding:10px 16px; font-size:14px; font-weight:bold; cursor:pointer; z-index:20; backdrop-filter:blur(8px);}
+        .reset-zoom:active{transform:scale(0.96);}
+        @media (max-width:768px){.controls-info{font-size:10px; padding:6px 12px;}.reset-zoom{padding:8px 14px; font-size:12px;}}
+        svg{user-select:none;}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/d3@6"></script>
+    <script src="https://cdn.jsdelivr.net/npm/markmap-lib@0.15.4/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/markmap-view@0.15.4/dist/index.min.js"></script>
+</head>
+<body>
+    <div id="markmap-container"></div>
+    <div class="controls-info">Arrastra | Pellizca zoom | Toca nodos</div>
+    <button class="reset-zoom" id="resetZoomBtn">Centrar</button>
+    <script>
+        const markdownContent = `# Mitosis y Meiosis - Temario completo de bachillerato
+
+## Diccionario de terminos previos
+- **Cromosoma** - Estructura con ADN. Humanos: 46 (23 pares).
+- **Cromatida hermana** - Copia identica de un cromosoma duplicado.
+- **Cromosomas homologos** - Par (padre/madre) con mismos genes.
+- **Diploide (2n)** - Dos juegos completos (46 en humanos).
+- **Haploide (n)** - Un solo juego (23 en gametos).
+- **Centromero** - Union de cromatidas hermanas.
+- **Huso acromatico** - Proteinas que separan cromosomas.
+- **Celula somatica** - No germinal.
+- **Celula germinal** - Da lugar a gametos.
+- **Gameto** - Ovulo o espermatozoide, haploide.
+- **Entrecruzamiento** - Intercambio de ADN en profase I de meiosis.
+- **No disyuncion** - Error en separacion cromosomica (Down).
+
+## Ciclo celular e interfase
+- **Ciclo celular**
+  - **Interfase (90%)**
+    - **G1**: Crecimiento, sintesis de proteinas.
+    - **S**: Duplicacion del ADN (replicacion).
+    - **G2**: Preparacion para mitosis.
+  - **Fase M**: Division (mitosis o meiosis).
+
+## Mitosis (celulas somaticas)
+- **Concepto**: 1 madre (2n) -> 2 hijas (2n) identicas.
+- **Finalidad**: Crecimiento, reparacion, reproduccion asexual.
+- **Fases**:
+  - **Profase**: Condensacion, desaparicion membrana, formacion huso.
+  - **Metafase**: Alineacion individual en ecuador.
+  - **Anafase**: Separacion de cromatidas hermanas.
+  - **Telofase**: Dos nucleos, citocinesis.
+- **Resultado**: 2 celulas diploides idénticas.
+
+## Meiosis (celulas germinales)
+- **Concepto**: 1 madre (2n) -> 4 hijas (n) geneticamente diferentes.
+- **Finalidad**: Formar gametos y variabilidad genetica.
+
+### Meiosis I (reduccional)
+- **Profase I**: Sinapsis, entrecruzamiento (crossing over), tetradas.
+- **Metafase I**: Pares de homologos alineados.
+- **Anafase I**: Separacion de homologos (reduccion 2n->n).
+- **Telofase I**: Dos nucleos haploides (cromosomas duplicados).
+
+### Meiosis II (ecuacional)
+- **Profase II**: Condensacion.
+- **Metafase II**: Alineacion individual.
+- **Anafase II**: Separacion de cromatidas hermanas.
+- **Telofase II**: Cuatro nucleos haploides.
+- **Resultado**: 4 celulas haploides diferentes.
+
+## Diferencias clave
+- **Divisiones**: Mitosis 1, Meiosis 2.
+- **Celulas hijas**: Mitosis 2, Meiosis 4.
+- **Ploidia**: Mitosis diploide, Meiosis haploide.
+- **Variabilidad**: Mitosis nula, Meiosis alta.
+- **Entrecruzamiento**: Solo en meiosis.
+- **Funcion**: Mitosis crecer/reparar, Meiosis gametos.
+- **Lugar**: Mitosis somaticas, Meiosis germinales.
+
+## Espermatogenesis vs Ovogenesis
+- **Espermatogenesis**: 4 espermatozoides funcionales, continua.
+- **Ovogenesis**: 1 ovulo + 3 cuerpos polares, fetal + puberal.
+
+## Errores comunes (aneuploidias)
+- **No disyuncion Meiosis I**: todos gametos anormales.
+- **No disyuncion Meiosis II**: 50% normales.
+- **Ejemplos**: Down (trisomia 21), Turner (XO), Klinefelter (XXY).
+
+## 15 Preguntas tipicas (respuestas cortas)
+1. Entrecruzamiento? Intercambio ADN en profase I.
+2. Por que meiosis tiene variabilidad? Crossing over y segregacion independiente.
+3. Gameto humano? 23 cromosomas.
+4. Gameto 46 cromosomas? Cigoto 92, inviable.
+5. Enfermedad por no disyuncion? Down.
+6. Mitosis en ovario? Si, celulas germinales se multiplican.
+7. Separacion de cromatidas en mitosis? Anafase.
+8. Diferencia anafase mitosis vs anafase I? Mitosis: cromatidas; Meiosis I: homologos.
+9. Replicacion del ADN? Fase S.
+10. Que pasa en G1? Crecimiento y sintesis.
+11. Quiasmas? Union post-crossing over, en Diploteno I.
+12. Meiosis II se parece a? Mitosis.
+13. Orden Meiosis I? Profase I, Metafase I, Anafase I, Telofase I.
+14. Mitosis solo en pluricelulares? Falso, tambien unicelulares.
+15. Diferencia anafase I vs anafase II? I: separa homologos; II: separa cromatidas.
+
+## Esquema rapido
+- Mitosis: 2n -> 2n identicas (crecer/reparar).
+- Meiosis: 2n -> n diferentes (gametos + variabilidad).
+- Eventos unicos de meiosis: entrecruzamiento (Profase I) y separacion de homologos (Anafase I).
+`;
+
+        async function render() {
+            const transformer = new markmap.Transformer();
+            const { root } = transformer.transform(markdownContent);
+            const container = document.getElementById('markmap-container');
+            const mm = markmap.Markmap.create(container, null, root);
+            setTimeout(() => mm.fit(), 100);
+            document.getElementById('resetZoomBtn').onclick = () => mm.fit();
+        }
+        render().catch(console.error);
+    </script>
+</body>
+</html>
